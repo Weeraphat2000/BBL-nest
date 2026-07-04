@@ -32,18 +32,18 @@ export class ItemsController {
   @Get(':id')
   @ApiOperation({ summary: 'Get an item by ID' })
   findOne(@Param('id') id: string) {
-    return this.itemsService.findOne(+id);
+    return this.itemsService.findOne(id);
   }
 
   @Patch(':id')
   @ApiOperation({ summary: 'Update an item by ID' })
   update(@Param('id') id: string, @Body() updateItemDto: UpdateItemDto) {
-    return this.itemsService.update(+id, updateItemDto);
+    return this.itemsService.update(id, updateItemDto);
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete an item by ID' })
   remove(@Param('id') id: string) {
-    return this.itemsService.remove(+id);
+    return this.itemsService.remove(id);
   }
 }

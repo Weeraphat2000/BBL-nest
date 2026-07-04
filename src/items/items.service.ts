@@ -1,38 +1,41 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateItemDto, ItemDto } from './dto/create-item.dto';
+import { randomUUID } from 'crypto';
+import { CreateItemDto } from './dto/create-item.dto';
 import { UpdateItemDto } from './dto/update-item.dto';
+import { Item } from './entities/item.entity';
 
 @Injectable()
 export class ItemsService {
-  private items: ItemDto[] = [
+  private items: Item[] = [
     {
-      id: 1,
+      id: randomUUID(),
       name: 'Item 1',
       description: 'Description for Item 1',
       createdAt: new Date(),
     },
     {
-      id: 2,
+      id: randomUUID(),
       name: 'Item 2',
       description: 'Description for Item 2',
       createdAt: new Date(),
     },
   ];
 
-  create(createItemDto: CreateItemDto) {
-    return this.items.push({
-      id: this.items.length + 1,
-      name: createItemDto.name,
-      description: createItemDto.description,
+  create(createItemDto: CreateItemDto): Item {
+    const newItem: Item = {
+      id: randomUUID(),
+      ...createItemDto,
       createdAt: new Date(),
-    });
+    };
+    this.items.push(newItem);
+    return newItem;
   }
 
-  findAll() {
+  findAll(): Item[] {
     return this.items;
   }
 
-  findOne(id: number) {
+  findOne(id: string): Item {
     const item = this.items.find((item) => item.id === id);
     if (!item) {
       throw new NotFoundException(`Item with ID ${id} not found`);
@@ -40,7 +43,7 @@ export class ItemsService {
     return item;
   }
 
-  update(id: number, updateItemDto: UpdateItemDto) {
+  update(id: string, updateItemDto: UpdateItemDto): Item {
     const itemIndex = this.items.findIndex((item) => item.id === id);
     if (itemIndex === -1) {
       throw new NotFoundException(`Item with ID ${id} not found`);
@@ -55,7 +58,7 @@ export class ItemsService {
     return updatedItem;
   }
 
-  remove(id: number) {
+  remove(id: string): Item {
     const itemIndex = this.items.findIndex((item) => item.id === id);
     if (itemIndex === -1) {
       throw new NotFoundException(`Item with ID ${id} not found`);
